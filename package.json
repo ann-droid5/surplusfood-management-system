@@ -1,9 +1,9 @@
 {
-  "name": "freshsave-surplus-marketplace",
+  "name": "bitebox-surplus-marketplace",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "FreshSave - Multi-Vendor Surplus Food Management and Marketplace System (Phase 1 Frontend Prototype)",
+  "description": "BiteBox - Multi-Vendor Surplus Food Management and Marketplace System",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

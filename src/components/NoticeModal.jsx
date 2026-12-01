@@ -1,48 +1,63 @@
-import { useEffect } from 'react';
-import { Clock, MapPin, Package, ShieldCheck, Store, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  Clock,
+  MapPin,
+  Minus,
+  Package,
+  Plus,
+  ShieldCheck,
+  ShoppingBag,
+  Store,
+  Timer,
+  X,
+} from 'lucide-react';
 
 const NOTICE_CONTENT = {
-  login: {
-    badge: 'Phase 1 Prototype Notice',
-    title: 'Login — Coming Soon',
-    message:
-      'Customer, Food Partner, and Administrator authentication will be implemented in the next phase with Django & MySQL integration.',
-  },
-  signup: {
-    badge: 'Phase 1 Prototype Notice',
-    title: 'Sign Up — Coming Soon',
-    message:
-      'Account registration for Customers and Food Businesses is scheduled for Phase 2 development.',
-  },
-  partner: {
-    badge: 'Vendor Onboarding',
-    title: 'Registration Coming Soon',
-    message:
-      'Food Vendor onboarding for bakeries, restaurants, cafés, hotels, fast-food outlets, and sweet shops is coming soon. Each vendor will receive an individual business profile to manage daily surplus listings.',
-  },
   privacy: {
-    badge: 'Privacy & Prototype Policy',
-    title: 'Privacy Policy (Demo Prototype)',
+    badge: 'Privacy Policy',
+    title: 'Privacy Policy',
     message:
-      'This Phase 1 frontend prototype runs locally in your browser using static demonstration data. No personal information, payment details, or authentication credentials are collected or stored.',
+      'Accounts, bag items, and self-pickup orders are stored locally in your browser via localStorage. No sensitive server-side credentials or card details are transmitted.',
   },
   roles: {
     badge: 'System Architecture',
-    title: 'Planned User Roles',
+    title: 'Platform User Roles',
     message:
-      'FreshSave is designed around three user roles: (1) Customer — discovers and reserves surplus food for self-pickup; (2) Food Partner — manages their individual business profile and surplus food listings; (3) Administrator — oversees vendors, listings, and platform quality.',
+      'BiteBox is designed around three user roles: (1) Customer — discovers and reserves surplus food for self-pickup; (2) Food Partner — manages their individual business profile and surplus food listings; (3) Administrator — oversees vendors, listings, and platform quality.',
   },
   social: {
-    badge: 'Social Channels',
-    title: 'Social Links Coming Soon',
+    badge: 'Community',
+    title: 'BiteBox Community',
     message:
-      'Official FreshSave community channels will be linked once the platform launches beyond the Phase 1 prototype.',
+      'Follow BiteBox local food-saving updates and partner spotlights across our community channels.',
   },
 };
 
-export default function NoticeModal({ modalState, onClose }) {
+function formatCountdown(expiresAt) {
+  if (!expiresAt) return null;
+  const diff = new Date(expiresAt) - new Date();
+  if (diff <= 0) return 'Expired';
+  const totalSec = Math.floor(diff / 1000);
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  if (hrs > 0) return `${hrs}h ${mins}m ${secs}s left`;
+  return `${mins}m ${secs}s left`;
+}
+
+export default function NoticeModal({
+  modalState,
+  onClose,
+  onAddToCart,
+  onSelectVendor,
+}) {
+  const [quantity, setQuantity] = useState(1);
+  const [countdownLabel, setCountdownLabel] = useState('');
+
   useEffect(() => {
     if (!modalState) return undefined;
+    setQuantity(1);
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
@@ -50,10 +65,28 @@ export default function NoticeModal({ modalState, onClose }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [modalState, onClose]);
 
+  useEffect(() => {
+    if (modalState?.type !== 'product' || !modalState.product?.expiresAt) {
+      setCountdownLabel('');
+      return undefined;
+    }
+    const update = () => {
+      setCountdownLabel(formatCountdown(modalState.product.expiresAt));
+    };
+    update();
+    const timer = setInterval(update, 1000);
+    return () => clearInterval(timer);
+  }, [modalState]);
+
   if (!modalState) return null;
 
   if (modalState.type === 'product' && modalState.product) {
     const p = modalState.product;
+    const maxQty = Math.max(0, p.remainingCount ?? 1);
+    const isExpired = countdownLabel === 'Expired';
+    const isSoldOut = maxQty <= 0;
+    const isUnavailable = isExpired || isSoldOut;
+
     return (
       <div
         className="modal-backdrop"
@@ -87,8 +120,23 @@ export default function NoticeModal({ modalState, onClose }) {
             </p>
 
             <div className="modal-vendor-box">
-              <div className="modal-vendor-box-title">
-                Food Vendor Profile • {p.vendorType}
+              <div className="modal-vendor-header-row">
+                <div className="modal-vendor-box-title">
+                  Food Vendor Profile • {p.vendorType}
+                </div>
+                {onSelectVendor && (
+                  <button
+                    type="button"
+                    className="auth-inline-link"
+                    style={{ fontSize: '0.78rem' }}
+                    onClick={() => {
+                      onSelectVendor(p.vendorName);
+                      onClose();
+                    }}
+                  >
+                    View all from vendor
+                  </button>
+                )}
               </div>
               <div
                 style={{
@@ -125,18 +173,23 @@ export default function NoticeModal({ modalState, onClose }) {
                 <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <ShieldCheck size={14} /> Self-Pickup Only
                 </span>
+                {countdownLabel && (
+                  <span
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      color: isExpired ? '#666' : '#b42318',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <Timer size={14} /> {countdownLabel}
+                  </span>
+                )}
               </div>
             </div>
 
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '12px',
-                flexWrap: 'wrap',
-              }}
-            >
+            <div className="modal-order-footer">
               <div className="price-block">
                 <span className="price-discounted">₹{p.discountedPrice}</span>
                 <span className="price-original">₹{p.originalPrice}</span>
@@ -150,13 +203,51 @@ export default function NoticeModal({ modalState, onClose }) {
                   ({p.discountPercentage}% OFF)
                 </span>
               </div>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={onClose}
-              >
-                Ordering Coming Soon
-              </button>
+
+              <div className="modal-order-actions">
+                {!isUnavailable && (
+                  <div className="qty-stepper" aria-label="Select quantity">
+                    <button
+                      type="button"
+                      className="qty-stepper-btn"
+                      aria-label="Decrease quantity"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      disabled={quantity <= 1}
+                    >
+                      <Minus size={14} />
+                    </button>
+                    <span className="qty-stepper-value">{quantity}</span>
+                    <button
+                      type="button"
+                      className="qty-stepper-btn"
+                      aria-label="Increase quantity"
+                      onClick={() =>
+                        setQuantity((q) => Math.min(maxQty, q + 1))
+                      }
+                      disabled={quantity >= maxQty}
+                    >
+                      <Plus size={14} />
+                    </button>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={isUnavailable}
+                  onClick={() => {
+                    onAddToCart?.(p, quantity);
+                    onClose();
+                  }}
+                >
+                  <ShoppingBag size={16} />
+                  {isExpired
+                    ? 'Expired'
+                    : isSoldOut
+                      ? 'Sold Out'
+                      : `Add to Bag • ₹${p.discountedPrice * quantity}`}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -164,7 +255,7 @@ export default function NoticeModal({ modalState, onClose }) {
     );
   }
 
-  const content = NOTICE_CONTENT[modalState.type] || NOTICE_CONTENT.login;
+  const content = NOTICE_CONTENT[modalState.type] || NOTICE_CONTENT.privacy;
 
   return (
     <div

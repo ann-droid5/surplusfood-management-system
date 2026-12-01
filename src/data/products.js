@@ -8,6 +8,11 @@ import margheritaPizzaImg from '../assets/margherita-pizza.jpg';
 import blueberryMuffinsImg from '../assets/blueberry-muffins.jpg';
 import assortedSweetsImg from '../assets/assorted-sweets.jpg';
 
+/** Returns an ISO string that is `hours` hours from now */
+function hoursFromNow(hours) {
+  return new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();
+}
+
 export const FOOD_CATEGORIES = [
   'All',
   'Bakery',
@@ -35,6 +40,7 @@ export const SAMPLE_PRODUCTS = [
     image: chocolateCroissantImg,
     description:
       'Flaky, butter-layered croissants filled with rich dark chocolate and lightly dusted with cocoa.',
+    expiresAt: hoursFromNow(2),
   },
   {
     id: 2,
@@ -53,6 +59,7 @@ export const SAMPLE_PRODUCTS = [
     image: freshCreamCakeImg,
     description:
       'Light vanilla sponge layered with fresh dairy whipped cream and glazed strawberries.',
+    expiresAt: hoursFromNow(3),
   },
   {
     id: 3,
@@ -71,6 +78,7 @@ export const SAMPLE_PRODUCTS = [
     image: breadBundleImg,
     description:
       'Assorted daily surplus bundle containing sourdough boule, seeded multigrain loaf, and crisp baguettes.',
+    expiresAt: hoursFromNow(1),
   },
   {
     id: 4,
@@ -89,6 +97,7 @@ export const SAMPLE_PRODUCTS = [
     image: hyderabadiBiryaniImg,
     description:
       'Fragrant basmati rice slow-cooked with saffron, caramelized onions, mint, and signature spices.',
+    expiresAt: hoursFromNow(1.5),
   },
   {
     id: 5,
@@ -107,6 +116,7 @@ export const SAMPLE_PRODUCTS = [
     image: riceMealComboImg,
     description:
       'Balanced eco-packed meal with steamed jeera rice, rich paneer gravy, sautéed vegetables, and flatbread.',
+    expiresAt: hoursFromNow(0.5),
   },
   {
     id: 6,
@@ -125,6 +135,7 @@ export const SAMPLE_PRODUCTS = [
     image: gourmetBurgerImg,
     description:
       'Seared gourmet burger in a sesame brioche bun paired with crisp golden fries.',
+    expiresAt: hoursFromNow(4),
   },
   {
     id: 7,
@@ -143,6 +154,7 @@ export const SAMPLE_PRODUCTS = [
     image: margheritaPizzaImg,
     description:
       'Classic blistered crust topped with crushed tomatoes, fresh mozzarella, and sweet basil leaves.',
+    expiresAt: hoursFromNow(5),
   },
   {
     id: 8,
@@ -161,6 +173,7 @@ export const SAMPLE_PRODUCTS = [
     image: blueberryMuffinsImg,
     description:
       'Freshly baked wild blueberry muffins paired with café pastries and cinnamon danish bites.',
+    expiresAt: hoursFromNow(2.5),
   },
   {
     id: 9,
@@ -179,5 +192,6 @@ export const SAMPLE_PRODUCTS = [
     image: assortedSweetsImg,
     description:
       'Warm saffron-infused gulab jamun garnished with crushed pistachio alongside assorted traditional sweets.',
+    expiresAt: hoursFromNow(3.5),
   },
 ];

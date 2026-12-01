@@ -27,9 +27,9 @@ export default function WhyFreshSave() {
       <div className="container">
         <div className="section-header">
           <span className="section-eyebrow">Our Purpose</span>
-          <h2 className="section-title">Why FreshSave?</h2>
+          <h2 className="section-title">Why BiteBox?</h2>
           <p className="section-subtitle">
-            FreshSave bridges the gap between everyday surplus kitchen stock and
+            BiteBox bridges the gap between everyday surplus kitchen stock and
             value-conscious communities across all types of food businesses.
           </p>
         </div>

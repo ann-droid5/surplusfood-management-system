@@ -1,34 +1,34 @@
-# FreshSave – Surplus Food Management & Marketplace System
+# BiteBox – Surplus Food Management & Marketplace System
 
 ## Project Overview
-**FreshSave** is a web-based **multi-vendor surplus food management and marketplace platform** that connects customers with local food businesses—including **bakeries, restaurants, cafés, hotels, fast-food outlets, and sweet shops**—that want to sell their unsold daily surplus food at discounted prices for **self-pickup**.
+**BiteBox** is a web-based **multi-vendor surplus food management and marketplace platform** that connects customers with local food businesses—including **bakeries, restaurants, cafés, hotels, fast-food outlets, and sweet shops**—that want to sell their unsold daily surplus food at discounted prices for **self-pickup**.
 
 The platform aims to reduce food wastage while helping local food vendors recover value from unsold food items.
 
-> **Current Stage:** Phase 1 Frontend Setup & Polished Homepage Prototype (using local demonstration sample data; backend, database, authentication, payment gateway, and OTP verification are planned for subsequent phases).
+> **Current Stage:** Complete Frontend Application with Customer Marketplace & Ordering, Food Partner Dashboard, and Administrator Dashboard (persisted locally via `localStorage`; backend database integration is planned next).
 
 ---
 
-## Planned User Roles
-- **Customer:** Discovers surplus food across local vendors, reserves discounted meals/items, pays online, and collects via one-time pickup OTP.
-- **Food Partner (Food Vendor / Food Business):** Individual business profile (bakery, restaurant, café, hotel, fast-food outlet, or sweet shop) managing its own surplus food listings and pickup windows.
-- **Administrator:** Oversees vendor onboarding, listings, and platform quality.
+## User Roles
+- **Customer:** Discovers surplus food across local vendors, searches/sorts listings, pays via simulated payment gateway, and collects via one-time pickup OTP.
+- **Food Partner (Food Vendor / Food Business):** Manages their individual business profile, surplus food listings, and customer pickup OTP verification.
+- **Administrator:** Oversees vendor approvals/suspensions, listing moderation, platform analytics, and registered users.
 
 ---
 
-## Phase 1 Prototype Features
-- **Responsive Navigation Bar:** Smooth scrolling to homepage sections plus "Coming Soon" previews for Login and Sign Up.
+## Implemented Frontend Features
+- **Responsive Navigation Bar:** Smooth scrolling to homepage sections, authentication modal, role-aware dashboard switcher, and Bag / Orders drawers after sign-in.
 - **Hero Section:** Multi-vendor value proposition with primary actions (*Explore Surplus Food* & *Join as a Food Partner*).
-- **Featured Surplus Listings:** 9 multi-vendor sample food items across **Bakery**, **Restaurant**, **Fast Food**, **Café**, and **Sweets** categories with interactive category filtering and a read-only Product & Food Vendor Profile preview modal.
-- **How It Works:** 4-step self-pickup customer flow (Discover → Choose → Pay Online → Collect with One-Time Pickup OTP).
-- **Why FreshSave?:** Highlights Affordable Food, Food Waste Reduction, and Support for Local Food Businesses.
-- **Food Partner Section & Footer:** Dedicated vendor call-to-action, quick links, contact info, and privacy policy preview.
+- **Customer Marketplace & Ordering:** Multi-vendor surplus listings across **Bakery**, **Restaurant**, **Fast Food**, **Café**, and **Sweets** with live expiry timers, search & sorting, vendor storefront filtering, bag drawer, simulated payment gateway (UPI/Card/Net Banking), and self-pickup OTP orders.
+- **Food Partner Dashboard:** Create/edit/delete surplus listings, adjust stock/expiry timers, verify customer pickup OTPs, and edit vendor business profile.
+- **Administrator Dashboard:** Platform overview stats, vendor approval/suspension controls, listing moderation, and user directory.
+- **How It Works, Why BiteBox? & Footer:** 4-step self-pickup flow, sustainability highlights, vendor CTA, contact details, and policy modals.
 
 ---
 
 ## Technology Stack
-- **Phase 1 (Implemented):** React.js, Vite, JavaScript, HTML5, CSS3, Lucide React Icons
-- **Planned (Future Phases):** Python Django, MySQL, Online Payment Integration, OTP Pickup Verification
+- **Implemented:** React.js, Vite, JavaScript, HTML5, CSS3, Lucide React Icons
+- **Planned (Backend):** Python Django, MySQL, Live Payment Gateway & SMS OTP APIs
 
 ---
 

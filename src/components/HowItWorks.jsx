@@ -43,7 +43,7 @@ export default function HowItWorks() {
       <div className="container">
         <div className="section-header">
           <span className="section-eyebrow">Simple 4-Step Flow</span>
-          <h2 className="section-title">How FreshSave Works</h2>
+          <h2 className="section-title">How BiteBox Works</h2>
           <p className="section-subtitle">
             Designed for fast, reliable self-pickup so surplus meals reach
             customers while they are still fresh.
@@ -71,7 +71,7 @@ export default function HowItWorks() {
         <div className="pickup-note-bar">
           <Store size={18} />
           <span>
-            Note: FreshSave supports <strong>self-pickup only</strong> directly
+            Note: BiteBox supports <strong>self-pickup only</strong> directly
             from each participating food business during its listed pickup
             window.
           </span>

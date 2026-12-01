@@ -1,27 +1,34 @@
 import {
   Facebook,
   Instagram,
-  Leaf,
   Mail,
   MapPin,
   Phone,
   Twitter,
 } from 'lucide-react';
+import BiteBoxLogo from './BiteBoxLogo.jsx';
 
-export default function Footer({ onOpenNotice }) {
+export default function Footer({
+  onOpenNotice,
+  onOpenPartnerRegister,
+  onOpenAdminPortal,
+}) {
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-grid">
           <div>
             <div className="brand-logo">
-              <span className="brand-mark">
-                <Leaf size={20} />
+              <BiteBoxLogo size={42} variant="dark" />
+              <span className="brand-text-group">
+                <span className="footer-brand-name">
+                  Bite<span className="footer-brand-accent">Box</span>
+                </span>
+                <span className="footer-brand-tagline">Surplus Food Marketplace</span>
               </span>
-              <span className="footer-brand-name">FreshSave</span>
             </div>
             <p className="footer-about">
-              FreshSave is a multi-vendor surplus food management and marketplace
+              BiteBox is a multi-vendor surplus food management and marketplace
               platform connecting customers with local bakeries, restaurants,
               cafés, hotels, fast-food outlets, and sweet shops to reduce food
               waste through self-pickup orders.
@@ -30,7 +37,7 @@ export default function Footer({ onOpenNotice }) {
               <a
                 href="#home"
                 className="social-btn"
-                aria-label="FreshSave on Instagram"
+                aria-label="BiteBox on Instagram"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenNotice('social');
@@ -41,7 +48,7 @@ export default function Footer({ onOpenNotice }) {
               <a
                 href="#home"
                 className="social-btn"
-                aria-label="FreshSave on Facebook"
+                aria-label="BiteBox on Facebook"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenNotice('social');
@@ -52,7 +59,7 @@ export default function Footer({ onOpenNotice }) {
               <a
                 href="#home"
                 className="social-btn"
-                aria-label="FreshSave on Twitter"
+                aria-label="BiteBox on Twitter"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenNotice('social');
@@ -89,11 +96,11 @@ export default function Footer({ onOpenNotice }) {
             <ul className="footer-list">
               <li className="footer-contact-item">
                 <Mail size={16} />
-                <span>hello@freshsave-demo.local</span>
+                <span>hello@bitebox-marketplace.local</span>
               </li>
               <li className="footer-contact-item">
                 <Phone size={16} />
-                <span>+91 98765 43210 (Demo)</span>
+                <span>+91 98765 43210</span>
               </li>
               <li className="footer-contact-item">
                 <MapPin size={16} />
@@ -120,16 +127,25 @@ export default function Footer({ onOpenNotice }) {
                   className="footer-link-btn"
                   onClick={() => onOpenNotice('roles')}
                 >
-                  Planned User Roles
+                  Platform User Roles
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   className="footer-link-btn"
-                  onClick={() => onOpenNotice('partner')}
+                  onClick={onOpenPartnerRegister}
                 >
                   Food Partner Onboarding
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  onClick={onOpenAdminPortal}
+                >
+                  Admin Portal
                 </button>
               </li>
             </ul>
@@ -138,11 +154,11 @@ export default function Footer({ onOpenNotice }) {
 
         <div className="footer-bottom">
           <span>
-            &copy; {new Date().getFullYear()} FreshSave – Surplus Food
+            &copy; {new Date().getFullYear()} BiteBox – Surplus Food
             Management &amp; Marketplace System.
           </span>
           <span>
-            Phase 1 Frontend Prototype • Demonstration Sample Data Only
+            Multi-Vendor Surplus Food Marketplace • Self-Pickup Only
           </span>
         </div>
       </div>

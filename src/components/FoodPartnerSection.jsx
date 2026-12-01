@@ -21,7 +21,7 @@ export default function FoodPartnerSection({ onBecomePartner }) {
               Have Surplus Food? Turn It Into an Opportunity.
             </h2>
             <p className="partner-desc">
-              Join FreshSave and connect with customers looking for affordable
+              Join BiteBox and connect with customers looking for affordable
               surplus food. Whether you run a bakery, restaurant, café, hotel,
               fast-food outlet, or sweet shop, create your vendor profile and
               recover value from daily unsold dishes.
